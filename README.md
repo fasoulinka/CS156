@@ -1,4 +1,4 @@
-# CS156 — First Pipeline: 777 Radio
+# CS156 — 777 Radio (Pipelines 1 & 2)
 
 ## Final submission
 
