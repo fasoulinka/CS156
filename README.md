@@ -33,3 +33,11 @@ The copyrighted MP3 recordings are not distributed in this repository. The datas
 ## Project context
 
 777 Radio app: https://777radio.vercel.app/
+
+
+## Second Pipeline (Pipeline 2)
+[Open my completed Second Pipeline notebook](pipeline2_CS156_Pipeline2.ipynb)
+
+Extends 777 Radio with whole-song chunking, audio augmentation, transformer-based tag families,
+PCA + kernel SVM, XGBoost, a self-attention network, a CNN on mel spectrograms and HMM song sections.
+Audio files are not included for copyright reasons.
