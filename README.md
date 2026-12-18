@@ -41,3 +41,12 @@ The copyrighted MP3 recordings are not distributed in this repository. The datas
 Extends 777 Radio with whole-song chunking, audio augmentation, transformer-based tag families,
 PCA + kernel SVM, XGBoost, a self-attention network, a CNN on mel spectrograms and HMM song sections.
 Audio files are not included for copyright reasons.
+
+
+## Final Pipeline (Pipeline 3)
+[Open my completed Final Pipeline notebook](CS156_Pipeline3.ipynb)
+
+Can a model compose a new song for my photo? Uses MusicGen to generate "energetic" music, my Pipeline 2
+classifier + CLAP zero-shot + a novelty metric as judges, and CLIP to turn my photos into my own tags.
+Includes a blind listening test comparing composed music, library retrieval and random songs.
+Photos and audio are not included for copyright reasons.
