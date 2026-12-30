@@ -1,52 +1,33 @@
-# CS156 — 777 Radio (Pipelines 1 & 2)
+# Can a model learn my music taste?
 
-## Final submission
+I built [777 Radio](https://www.777radio.space), an app that picks songs for your photos. It works because I tagged around 160 songs by hand with moods, places and colors, like *night drive*, *café* or *pink*.
 
-**[Open my completed First Pipeline notebook](CS156_Pipeline.ipynb)**
+For my machine learning class (CS156 at Minerva), I tried to teach models to tag songs the way I do. Then I had AI compose new songs for my photos.
 
-This is my final CS156 machine learning pipeline, including the executed code, saved outputs, visualizations, mathematical explanations, model comparisons, error analysis, discussion, references, and ethical considerations.
+## What I found
 
-## Project overview
+**AI-composed songs were my favorite and my least favorite.** For 20 photos, I ranked three unlabeled clips: one composed by AI, one picked by matching tags, and one random song. The composed clip was my favorite 11 times and my least favorite 8 times. It did well on photos with a clear sound, like clubs, rain or a fireplace, and badly on "clean girl" and night-city photos.
 
-I built 777 Radio, an image-to-song recommendation app that uses aesthetic tags I manually assign to songs. This project investigates whether machine learning can predict those tags directly from audio, reducing the need to tag every new song by hand.
+**Matching by tags lost to a random song on 13 of 20 photos.** The tags matched how the photo looked, but the song didn't sound right for it.
 
-I started with 162 songs from my personal collection and matched 145 to audio recordings. I extracted 33 handcrafted audio features and 512-dimensional pretrained CLAP embeddings.
+**You can hear *romantic*, but you can't hear *pink*.** Models could pick up tags about mood and energy from the audio. Tags about colors, fashion and places stayed close to random guessing.
 
-I compared logistic regression, decision trees, SVMs, and baseline approaches to predict three broad aesthetic categories. I also tested several approaches for recommending exact personal tags, including nearest neighbors, popularity-based predictions, and CLAP zero-shot matching.
+**Simple models won.** Working only from the audio, my first models scored about twice as high as random guessing. Later, a plain logistic regression on pretrained audio embeddings beat the neural networks I trained.
 
-The notebook includes a 115-song training set, a 30-song held-out test set, cross-validation, feature ablation experiments, and an analysis of why certain approaches performed poorly.
+These are small experiments with one listener, me. The listening test results aren't statistically significant, and AI clips can sound different enough to give themselves away.
 
-## Repository files
+## Notebooks
 
-- **`CS156_Pipeline.ipynb`** — Final executed notebook. **This is the file to grade.**
-- `777_radio_exploration.ipynb` — Preliminary data exploration and experiment planning.
-- `music-dataset.csv` — Original personal song-tag dataset.
-- `assignment_draft.pdf` — Earlier project proposal, before the experiments were completed.
-- `unit_review_slide.pptx` — Previous course material, not part of this submission.
+Each one has its code, charts and results saved, so you can read it without running anything.
 
-## Reproducibility and data
+| | Question | Methods |
+|---|---|---|
+| [**Pipeline 1**](CS156_Pipeline.ipynb) | Can a model predict my tags from audio? | librosa features, CLAP, logistic regression, decision trees, SVM, kNN |
+| [**Pipeline 2**](pipeline2_CS156_Pipeline2.ipynb) | Does listening to more of each song help? | Audio chunks, augmentation, XGBoost, self-attention, CNN, HMM |
+| [**Pipeline 3 (final)**](CS156_Pipeline3.ipynb) | Can AI compose a song for my photo? | MusicGen, CLIP, CLAP, blind listening test |
 
-The notebook contains saved outputs from the completed experiments. Re-running the full audio pipeline requires access to the original audio files and appropriate Google Drive paths.
+There's also an [early exploration notebook](777_radio_exploration.ipynb) from before I trained any models.
 
-The copyrighted MP3 recordings are not distributed in this repository. The dataset contains my personal aesthetic labels, so results reflect my own preferences rather than universal descriptions of music.
+## Data
 
-## Project context
-
-777 Radio app: https://777radio.vercel.app/
-
-
-## Second Pipeline (Pipeline 2)
-[Open my completed Second Pipeline notebook](pipeline2_CS156_Pipeline2.ipynb)
-
-Extends 777 Radio with whole-song chunking, audio augmentation, transformer-based tag families,
-PCA + kernel SVM, XGBoost, a self-attention network, a CNN on mel spectrograms and HMM song sections.
-Audio files are not included for copyright reasons.
-
-
-## Final Pipeline (Pipeline 3)
-[Open my completed Final Pipeline notebook](CS156_Pipeline3.ipynb)
-
-Can a model compose a new song for my photo? Uses MusicGen to generate "energetic" music, my Pipeline 2
-classifier + CLAP zero-shot + a novelty metric as judges, and CLIP to turn my photos into my own tags.
-Includes a blind listening test comparing composed music, library retrieval and random songs.
-Photos and audio are not included for copyright reasons.
+[`music-dataset.csv`](music-dataset.csv) has the songs and the tags I wrote for them. The songs and photos aren't included for copyright reasons, so the notebooks can't be fully re-run from this repo alone.
