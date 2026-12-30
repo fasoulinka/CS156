@@ -26,8 +26,6 @@ Each one has its code, charts and results saved, so you can read it without runn
 | [**Pipeline 2**](pipeline2_CS156_Pipeline2.ipynb) | Does listening to more of each song help? | Audio chunks, augmentation, XGBoost, self-attention, CNN, HMM |
 | [**Pipeline 3 (final)**](CS156_Pipeline3.ipynb) | Can AI compose a song for my photo? | MusicGen, CLIP, CLAP, blind listening test |
 
-There's also an [early exploration notebook](777_radio_exploration.ipynb) from before I trained any models.
-
 ## Data
 
 [`music-dataset.csv`](music-dataset.csv) has the songs and the tags I wrote for them. The songs and photos aren't included for copyright reasons, so the notebooks can't be fully re-run from this repo alone.
